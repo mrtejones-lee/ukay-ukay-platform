@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { getSettings, login, logout, oauthLogin, requestPasswordRecovery, signup, updateUser, type User } from '@netlify/identity'
+import { getSettings, login, logout, oauthLogin, requestPasswordRecovery, signup, updateUser, type User } from './auth'
 import { ArrowRight, Heart, Package, ReceiptText, ShoppingBag, Trash2, UserRound } from 'lucide-react'
 import { api, money, shortDate, type Navigate, type Order, type Product, type Status } from './model'
 import { Asset, Empty, Link, Modal, Pill, statusTone } from './ui'

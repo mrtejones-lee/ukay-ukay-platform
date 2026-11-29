@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { getUser, handleAuthCallback, onAuthChange, type User } from '@netlify/identity'
+import { getUser, handleAuthCallback, onAuthChange, type User } from './auth'
 import { CheckCircle2, Package, X } from 'lucide-react'
 import { Account, AuthDialog, BagDialog, Checkout, SavedDialog, type BagLine } from './account'
 import { Footer, Header, Home, ProductDetail, ShopProfile } from './market'

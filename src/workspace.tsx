@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import type { User } from '@netlify/identity'
+import type { User } from './auth'
 import { Activity, ArrowLeft, ArrowRight, BarChart3, CalendarDays, CircleDollarSign, ClipboardList, CreditCard, Eye, LayoutDashboard, MapPin, Package, Plus, Settings, ShoppingBag, Store, TrendingUp, Users, Wallet } from 'lucide-react'
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { api, emptyTithe, localDay, money, shortDate, statusFor, titheTotal, totals, type Expense, type Navigate, type Product, type Sale, type SellerData, type Shop, type Tithe } from './model'
