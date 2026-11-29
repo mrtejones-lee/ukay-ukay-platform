@@ -2,7 +2,6 @@ import { Pool } from 'pg'
 import { drizzle } from 'drizzle-orm/pg-server'
 import { and, desc, eq, gt, inArray, sql } from 'drizzle-orm'
 import { Hono } from 'hono'
-import { getCookie } from 'hono/cookie'
 import * as schema from '../../db/schema.ts'
 import { categories, conditions } from '../../shared/catalog.mjs'
 
@@ -46,16 +45,33 @@ const calendarMonths = (date: Date, months: number) => {
 const fail = (status: number, message: string) => Object.assign(new Error(message), { status })
 const externalLink = (value: string) => { try { const url = new URL(value); return url.protocol === 'https:' ? url.href : '' } catch { return '' } }
 
-// Simple auth: get user ID from cookie or header
-async function getUserId(c: any): Promise<string | null> {
-  const cookieUserId = getCookie(c, 'ukay_user_id')
-  if (cookieUserId) return cookieUserId
+// Supabase Auth verification
+async function verifySupabaseToken(token: string): Promise<string | null> {
+  try {
+    const response = await fetch(`${process.env.SUPABASE_URL}/auth/v1/user`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        apikey: process.env.SUPABASE_ANON_KEY || '',
+      },
+    })
+    if (!response.ok) return null
+    const user = await response.json()
+    return user.id || null
+  } catch {
+    return null
+  }
+}
 
+async function getUserId(c: any): Promise<string | null> {
+  // Try Authorization header first (Bearer token from Supabase Auth)
   const authHeader = c.req.header('authorization')
   if (authHeader?.startsWith('Bearer ')) {
-    return authHeader.slice(7)
+    const token = authHeader.slice(7)
+    const userId = await verifySupabaseToken(token)
+    if (userId) return userId
   }
 
+  // Fallback: try X-User-Id header
   const userIdHeader = c.req.header('x-user-id')
   if (userIdHeader) return userIdHeader
 

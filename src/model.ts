@@ -1,4 +1,5 @@
 import { demoProducts, demoShops } from '../shared/catalog.mjs'
+import { supabase, getSession } from './auth'
 
 export type Tithe = { enabled: boolean; rate: number; basis: 'net' | 'gross' | 'sales'; adjustment: number; summary: boolean }
 export type Shop = { id: string; name: string; location: string; description: string; avatar: string; cover: string; contact?: string; social?: string; pin?: string; published: boolean; suspended?: boolean; paidUntil?: string; createdAt?: string; tithe?: Tithe; demo?: boolean }
@@ -21,7 +22,15 @@ export const initials = (name: string) => name.trim().split(/\s+/).slice(0, 2).m
 export const emptyTithe: Tithe = { enabled: false, rate: 0, basis: 'net', adjustment: 0, summary: false }
 
 export async function api<Value>(path: string, method = 'GET', body?: unknown): Promise<Value> {
-  const response = await fetch(`/api${path}`, { method, credentials: 'same-origin', headers: body ? { 'Content-Type': body instanceof File ? body.type : 'application/json' } : undefined, body: body instanceof File ? body : body ? JSON.stringify(body) : undefined })
+  const session = await getSession()
+  const headers: Record<string, string> = {}
+  if (body) {
+    headers['Content-Type'] = body instanceof File ? body.type : 'application/json'
+  }
+  if (session?.access_token) {
+    headers['Authorization'] = `Bearer ${session.access_token}`
+  }
+  const response = await fetch(`/api${path}`, { method, credentials: 'same-origin', headers, body: body instanceof File ? body : body ? JSON.stringify(body) : undefined })
   const data = await response.json().catch(() => null)
   if (!response.ok || data === null) throw new Error(data?.error || 'That request could not be completed. Please try again.')
   return data as Value
