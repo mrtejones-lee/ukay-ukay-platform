@@ -15,10 +15,7 @@
     { "src": "/(.*)", "dest": "/index.html" }
   ],
   "env": {
-    "DATABASE_URL": "@database_url",
-    "URL": "@site_url",
     "VITE_API_BASE_URL": "/api",
-    "VITE_SITE_URL": "@site_url",
     "VITE_DEMO_MODE": "true",
     "VITE_PAYMENTS_SIMULATED": "true"
   },
