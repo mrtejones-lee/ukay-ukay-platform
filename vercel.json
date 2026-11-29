@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "builds": [
+    { "src": "package.json", "use": "@vercel/static-build" },
+    { "src": "api/**/*.{js,mjs,ts}", "use": "@vercel/node" }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/api/$1" },
+    { "src": "/product/(.*)", "dest": "/index.html" },
+    { "src": "/shop/(.*)", "dest": "/index.html" },
+    { "src": "/seller/(.*)", "dest": "/index.html" },
+    { "src": "/admin/(.*)", "dest": "/index.html" },
+    { "src": "/account/(.*)", "dest": "/index.html" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ],
+  "env": {
+    "DATABASE_URL": "@database_url",
+    "URL": "@site_url",
+    "VITE_API_BASE_URL": "/api",
+    "VITE_SITE_URL": "@site_url",
+    "VITE_DEMO_MODE": "true",
+    "VITE_PAYMENTS_SIMULATED": "true"
+  },
+  "crons": []
+}

@@ -1,0 +1,73 @@
+# =============================================================================
+# UkayLoop .gitignore
+# =============================================================================
+# Never commit secrets, dependencies, build output, or OS-specific files.
+
+# --- Environment variables (SENSITIVE - never commit) ---
+.env
+.env.local
+.env.development
+.env.production
+.env.staging
+.env.test
+.env.*.local
+
+# --- Dependencies ---
+node_modules/
+.pnpm-store/
+.bun/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Build output ---
+dist/
+build/
+.vite/
+*.local
+
+# --- TypeScript ---
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+
+# --- IDE / Editor ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- OS ---
+[Dd]esktop.ini
+[Dd]esktop/
+$RECYCLE.BIN/
+
+# --- Logs ---
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# --- Testing ---
+coverage/
+.nyc_output/
+
+# --- Misc ---
+.turbo/
+.cache/
+*.tsbuildinfo
+
+# --- Netlify (migrating away - keep for reference but don't commit configs) ---
+netlify/database/migrations/*.sql
+# Note: Keep 0001_initial.sql if you want version-controlled migrations;
+# uncomment the line above to exclude all generated migrations.
+
+# --- Vercel ---
+.vercel/
+*.vercel
