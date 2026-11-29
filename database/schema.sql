@@ -211,7 +211,7 @@ CREATE POLICY media_public_read ON media
     )
     OR EXISTS (
       SELECT 1 FROM listings
-      WHERE listings.images @> ('["/api/media/" || media.id]')::jsonb
+      WHERE listings.images @> jsonb_build_array('/api/media/' || media.id::text)
         AND listings.status = 'Active' AND listings.quantity > 0
         AND EXISTS (
           SELECT 1 FROM shops
